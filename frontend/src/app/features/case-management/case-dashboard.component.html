@@ -1,0 +1,69 @@
+<div class="container mx-auto p-6 max-w-7xl animate-fade-in">
+  <!-- Case Header -->
+  <header class="glass-card p-8 mb-8 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-64 h-64 premium-gradient opacity-10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 relative z-10">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">
+            Expediente #{{ caseData()?.folderNumber || '---' }}
+          </span>
+          <span class="px-3 py-1 text-xs font-semibold uppercase tracking-wider rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            {{ caseData()?.status }}
+          </span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 mb-2">
+          {{ caseData()?.clientName || 'Cargando...' }}
+        </h1>
+        <p class="text-slate-400 max-w-2xl text-lg font-light">
+          {{ caseData()?.description }}
+        </p>
+      </div>
+
+      <div class="flex flex-col items-end gap-2 text-right">
+        <p class="text-sm text-slate-500 uppercase tracking-widest">Fecha de Inicio</p>
+        <p class="text-xl font-medium text-slate-200">{{ caseData()?.startDate | date:'longDate' }}</p>
+        <button class="mt-4 px-6 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full transition-all text-sm font-medium">
+          Ver Historial Completo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Main Content: Document List -->
+    <div class="lg:col-span-2 space-y-8">
+      <div class="glass-card p-6">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-2xl font-semibold">Documentación Relacionada</h2>
+          <div class="flex gap-2">
+            <span class="text-sm text-slate-400">{{ documents().length }} archivos en total</span>
+          </div>
+        </div>
+        <app-document-list [documents]="documents()"></app-document-list>
+      </div>
+    </div>
+
+    <!-- Sidebar: Uploads & Future Features -->
+    <div class="space-y-8">
+      <div class="glass-card p-6">
+         <h2 class="text-2xl font-semibold mb-6">Cargar Archivos</h2>
+         <app-file-upload (filesUploaded)="onFilesUploaded()"></app-file-upload>
+      </div>
+
+      <!-- Simulation of future features -->
+      <div class="glass-card p-6 opacity-60 grayscale hover:grayscale-0 transition-all duration-500 cursor-help">
+        <div class="flex items-center gap-3 mb-4">
+           <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400">
+              <span class="material-symbols-outlined">analytics</span>
+           </div>
+           <h3 class="font-semibold text-lg">IA Legal Insights</h3>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed italic">
+          "Próximamente: Análisis automático de contratos y detección de riesgos legales usando IA generativa."
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

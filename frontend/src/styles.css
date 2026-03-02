@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .glass-card {
+    @apply bg-legal-card backdrop-blur-md border border-legal-border rounded-2xl shadow-2xl;
+  }
+
+  .premium-gradient {
+    @apply bg-gradient-to-br from-legal-accent to-legal-purple;
+  }
+}
+
+body {
+  @apply bg-legal-dark text-slate-200 min-h-screen font-sans;
+}

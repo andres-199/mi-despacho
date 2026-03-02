@@ -1,0 +1,40 @@
+<div class="space-y-4">
+  @if (documents().length === 0) {
+    <div class="text-center py-12 border-2 border-dashed border-white/5 rounded-xl">
+      <p class="text-slate-500 italic">No hay documentos registrados en este expediente.</p>
+    </div>
+  }
+
+  @for (doc of documents(); track doc) {
+    <div class="group flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 border border-white/5 rounded-xl transition-all duration-300">
+      <div class="flex items-center gap-4">
+        <div class="w-12 h-12 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
+          <span class="material-symbols-outlined text-2xl">description</span>
+        </div>
+        <div>
+          <h3 class="font-medium text-slate-100">{{ doc.title }}</h3>
+          <p class="text-xs text-slate-500 font-light truncate max-w-xs">{{ doc.description }}</p>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-[10px] text-slate-400 uppercase tracking-tighter">{{ doc.fileName }}</span>
+            <span class="w-1 h-1 rounded-full bg-slate-600"></span>
+            <span class="text-[10px] text-slate-400 uppercase tracking-tighter">{{ (doc.size / 1024) | number:'1.0-1' }} KB</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="text-right hidden sm:block">
+          <p class="text-[10px] text-slate-500 uppercase tracking-widest">Cargado el</p>
+          <p class="text-xs font-medium text-slate-300">{{ doc.uploadDate | date:'mediumDate' }}</p>
+        </div>
+        <div class="flex gap-2">
+          <button title="Descargar" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-700 transition-colors">
+            <span class="material-symbols-outlined text-sm">download</span>
+          </button>
+          <button title="Ver" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-700 transition-colors">
+            <span class="material-symbols-outlined text-sm">visibility</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
